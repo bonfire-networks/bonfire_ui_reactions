@@ -1,5 +1,5 @@
 defmodule Bonfire.UI.Reactions.PinnedCarouselLive do
-  @moduledoc "The one way pinned posts show: the pins of a `scope` (the instance spotlight, or a group or topic) as `PinnedCardLive`s in the shared `Bonfire.UI.Common.CarouselLive`."
+  @moduledoc "The pins of a `scope` (the instance spotlight, a group or a topic) as `PinnedCardLive`s in `Bonfire.UI.Common.CarouselLive`, or for the instance spotlight one under the other when its layout says so (`layout/1`)."
   use Bonfire.UI.Common.Web, :stateful_component
 
   # "Spotlight" takes the domain of an extension that already translates it
@@ -12,8 +12,17 @@ defmodule Bonfire.UI.Reactions.PinnedCarouselLive do
       title: l("Spotlight", [], nil, :bonfire_ui_me),
       hide_empty: true
     ],
+    # the instance spotlight only: a group's or topic's pins stay a carousel
+    settings: Bonfire.UI.Common.WidgetLayoutLive,
     skeleton: :cards
   )
+
+  @doc "The spotlight's layout: the viewer's choice, else the instance's default; `\"stacked\"` or `\"carousel\"`."
+  def layout(context), do: Bonfire.UI.Common.WidgetLayoutLive.layout(__MODULE__, context, "carousel")
+
+  @doc "Whether to show the pins one under the other: the instance spotlight with its layout set so; a group's or topic's pins are always a carousel."
+  def stacked?(:instance, context), do: layout(context) == "stacked"
+  def stacked?(_scope, _context), do: false
 
   @doc "Its props when embedded on another site (see `Bonfire.UI.Common.EmbedWidgetLive`): `?items=` whole cards, no title, as the host site gives the section its own heading, and the placeholder when nothing is pinned."
   def embed_props(params),

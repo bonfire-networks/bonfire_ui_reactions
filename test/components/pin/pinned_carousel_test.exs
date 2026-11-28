@@ -107,10 +107,11 @@ defmodule Bonfire.UI.Reactions.PinnedCarouselTest do
              )
   end
 
-  test "several pins get dots, and arrows only from the sm breakpoint up", context do
+  # the dots, for signed-in people only, are checked on a real page (`group_pins_test.exs`): rendered alone here, the component's signed-in context doesn't reach the nested `CarouselLive`
+  test "several pins get arrows on every width", context do
     doc = scoped_pins(context) |> Floki.parse_document!()
 
-    assert length(Floki.find(doc, "[data-role=carousel_dot]")) == 3
+    assert length(Floki.find(doc, "button[data-carousel-scroll]")) == 2
 
     arrow_classes =
       doc
@@ -118,8 +119,7 @@ defmodule Bonfire.UI.Reactions.PinnedCarouselTest do
       |> Floki.attribute("class")
       |> Enum.join(" ")
 
-    assert arrow_classes =~ "hidden"
-    assert arrow_classes =~ "sm:flex"
+    refute arrow_classes =~ "hidden"
   end
 
   test "visible_items sets how many whole cards show from the sm breakpoint up", context do
