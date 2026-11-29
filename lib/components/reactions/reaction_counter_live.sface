@@ -4,7 +4,7 @@
       id={deterministic_dom_id(__MODULE__, @thread_id, @role, @parent_id)}
       title_text={@title}
       open_btn_aria_label={@label}
-      open_btn_wrapper_class="link link-hover focus-ring rounded-sm phx-click-loading:opacity-60 phx-click-loading:pointer-events-none"
+      open_btn_wrapper_class="link link-hover focus-ring rounded-selector phx-click-loading:opacity-60 phx-click-loading:pointer-events-none"
       no_actions
       modal_assigns={[
         modal_component: Bonfire.UI.Reactions.ReactionListLive,
