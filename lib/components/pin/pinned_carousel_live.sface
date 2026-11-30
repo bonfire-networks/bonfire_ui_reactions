@@ -5,57 +5,57 @@
 >
   {#case stacked?(@scope, @__context__)}
     {#match stacked?}
-  <Bonfire.UI.Common.WidgetBlockLive
-    :if={@entries != [] or !@hide_empty}
-    class={@wrapper_class || "relative"}
-    empty={@entries == []}
-    empty_icon="ph:push-pin-fill"
-    empty_message={l("Nothing in the spotlight yet. Pinned posts from this instance will show up here.")}
-    widget_title={if @show_title, do: @title || l("Pinned")}
-    title_class={@title_class}
-    heading_class={@heading_class}
-  >
-    <:action>
-      <Bonfire.UI.Common.CarouselArrowsLive
-        :if={!stacked?}
-        track={"#{@id}-track"}
-        count={length(@entries)}
-      />
-    </:action>
-
-    {#if stacked?}
-      {!-- `widget-body` takes the place's gutter --}
-      <div role="list" data-role="widget-body" data-id="pinned_stacked" class="flex flex-col gap-2.5">
-        {#for entry <- @entries}
-          <div role="listitem">
-            <StatelessComponent
-              module={maybe_component(Bonfire.UI.Reactions.PinnedCardLive, @__context__)}
-              activity={entry.activity}
-              scope={@scope}
-              scope_object={id(@scope_object)}
-              can_unpin={@can_unpin}
-            />
-          </div>
-        {/for}
-      </div>
-    {#else}
-      <Bonfire.UI.Common.CarouselLive
-        id={"#{@id}-track"}
-        items={@entries}
-        visible_items={@visible_items}
-        expandable
+      <Bonfire.UI.Common.WidgetBlockLive
+        :if={@entries != [] or !@hide_empty}
+        class={@wrapper_class || "relative"}
+        empty={@entries == []}
+        empty_icon="ph:push-pin-fill"
+        empty_message={l("Nothing in the spotlight yet. Pinned posts from this instance will show up here.")}
+        widget_title={if @show_title, do: @title || l("Pinned")}
+        title_class={@title_class}
+        heading_class={@heading_class}
       >
-        <:card :let={item: entry}>
-          <StatelessComponent
-            module={maybe_component(Bonfire.UI.Reactions.PinnedCardLive, @__context__)}
-            activity={entry.activity}
-            scope={@scope}
-            scope_object={id(@scope_object)}
-            can_unpin={@can_unpin}
+        <:action>
+          <Bonfire.UI.Common.CarouselArrowsLive
+            :if={!stacked?}
+            track={"#{@id}-track"}
+            count={length(@entries)}
           />
-        </:card>
-      </Bonfire.UI.Common.CarouselLive>
-    {/if}
-  </Bonfire.UI.Common.WidgetBlockLive>
+        </:action>
+
+        {#if stacked?}
+          {!-- `widget-body` takes the place's gutter --}
+          <div role="list" data-role="widget-body" data-id="pinned_stacked" class="flex flex-col gap-2.5">
+            {#for entry <- @entries}
+              <div role="listitem">
+                <StatelessComponent
+                  module={maybe_component(Bonfire.UI.Reactions.PinnedCardLive, @__context__)}
+                  activity={entry.activity}
+                  scope={@scope}
+                  scope_object={id(@scope_object)}
+                  can_unpin={@can_unpin}
+                />
+              </div>
+            {/for}
+          </div>
+        {#else}
+          <Bonfire.UI.Common.CarouselLive
+            id={"#{@id}-track"}
+            items={@entries}
+            visible_items={@visible_items}
+            expandable
+          >
+            <:card :let={item: entry}>
+              <StatelessComponent
+                module={maybe_component(Bonfire.UI.Reactions.PinnedCardLive, @__context__)}
+                activity={entry.activity}
+                scope={@scope}
+                scope_object={id(@scope_object)}
+                can_unpin={@can_unpin}
+              />
+            </:card>
+          </Bonfire.UI.Common.CarouselLive>
+        {/if}
+      </Bonfire.UI.Common.WidgetBlockLive>
   {/case}
 </div>

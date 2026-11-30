@@ -18,7 +18,8 @@ defmodule Bonfire.UI.Reactions.PinnedCarouselLive do
   )
 
   @doc "The spotlight's layout: the viewer's choice, else the instance's default; `\"stacked\"` or `\"carousel\"`."
-  def layout(context), do: Bonfire.UI.Common.WidgetLayoutLive.layout(__MODULE__, context, "carousel")
+  def layout(context),
+    do: Bonfire.UI.Common.WidgetLayoutLive.layout(__MODULE__, context, "carousel")
 
   @doc "Whether to show the pins one under the other: the instance spotlight with its layout set so; a group's or topic's pins are always a carousel."
   def stacked?(:instance, context), do: layout(context) == "stacked"
