@@ -15,6 +15,7 @@
             class="size-10 rounded-full"
             wrapper_class="shrink-0"
           />
+          {!-- TODO: show the emoji each person reacted with, beside their name (preload each like's edge emoji in the list query of `Bonfire.UI.Reactions.ReactionLists` live handler, batched per page) --}
           <span class="flex min-w-0 flex-col">
             <span class="font-medium break-words">{e(person, :profile, :name, nil) || e(person, :character, :username, l("User"))}</span>
             <span class="text-sm text-muted break-all">@{e(person, :character, :username, "")}</span>

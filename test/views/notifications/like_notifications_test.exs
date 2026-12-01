@@ -30,7 +30,6 @@ defmodule Bonfire.Social.Notifications.Likes.Test do
       |> assert_has_or_open_browser("[data-id=feed] article", text: "liked")
     end
 
-    @tag skip: true
     test "emoji reactions on my posts from other users show in my notifications" do
       # Create the post author
       author_account = fake_account!()
@@ -60,13 +59,12 @@ defmodule Bonfire.Social.Notifications.Likes.Test do
       |> visit("/notifications")
       |> assert_has_or_open_browser("article", text: "post to react to")
       |> assert_has_or_open_browser("article", text: reactor.profile.name)
-      |> assert_has_or_open_browser("article [data-role='liked_by']", text: "🎉")
-      |> assert_has_or_open_browser("article [data-role='liked_by']",
+      |> assert_has_or_open_browser("article [data-role='notification_subject']", text: "🎉")
+      |> assert_has_or_open_browser("article [data-role='notification_subject']",
         text: "reacted to your activity"
       )
     end
 
-    @tag skip: true
     test "custom emoji reactions on my posts from other users show in my notifications" do
       # Create the post author
       author_account = fake_account!()
@@ -90,8 +88,8 @@ defmodule Bonfire.Social.Notifications.Likes.Test do
 
       reactor = Utils.current_user(context)
 
-      assert %{id: media_id, url: url} =
-               Bonfire.Common.Settings.get([:custom_emoji, shortcode], nil, reactor)
+      setting = Bonfire.Common.Settings.get([:custom_emoji, shortcode], nil, reactor)
+      assert media_id = setting[:id]
 
       assert {:ok, reaction} =
                Likes.like(reactor, post, reaction_media: media_id)
@@ -104,13 +102,14 @@ defmodule Bonfire.Social.Notifications.Likes.Test do
       |> visit("/notifications")
       |> assert_has_or_open_browser("article", text: "post to react to")
       |> assert_has("article", text: reactor.profile.name)
-      |> assert_has_or_open_browser("article [data-role='liked_by'] img[alt*=':test:']")
-      |> assert_has_or_open_browser("article [data-role='liked_by']",
+      |> assert_has_or_open_browser(
+        "article [data-role='notification_subject'] img[alt*=':test:']"
+      )
+      |> assert_has_or_open_browser("article [data-role='notification_subject']",
         text: "reacted to your activity"
       )
     end
 
-    @tag skip: true
     test "multiple emoji reactions from different users show correctly in notifications" do
       # Create the post author
       author_account = fake_account!()
@@ -134,8 +133,8 @@ defmodule Bonfire.Social.Notifications.Likes.Test do
 
       reactor2 = Utils.current_user(context)
 
-      assert %{id: media_id, url: url} =
-               Bonfire.Common.Settings.get([:custom_emoji, shortcode], nil, reactor2)
+      setting = Bonfire.Common.Settings.get([:custom_emoji, shortcode], nil, reactor2)
+      assert media_id = setting[:id]
 
       # Add different emoji reactions
       assert {:ok, _} = Likes.like(reactor1, post, reaction_emoji: {"👍", %{label: "thumbs up"}})
@@ -144,23 +143,31 @@ defmodule Bonfire.Social.Notifications.Likes.Test do
       # Load the author's notifications page
       conn = conn(user: author, account: author_account)
 
+      # reactions to the same post are one card, naming one reactor and counting the rest
       conn
       |> visit("/notifications")
-      # Check reactor1's name
-      |> assert_has_or_open_browser("[data-id=feed] article", text: reactor1.profile.name)
-      # Check reactor2's name
-      |> assert_has("[data-id=feed] article", text: reactor2.profile.name)
-      # Check custom emoji
+      |> wait_async()
+      |> assert_has_or_open_browser("[data-id=feed] article", count: 1)
+      |> assert_has_or_open_browser("[data-id=feed] article [data-role='notification_subject']",
+        text: "and 1 other"
+      )
+      |> assert_has_or_open_browser("[data-id=feed] article [data-role='notification_subject']",
+        text: "reacted to your activity"
+      )
+      # the card shows the emoji of one reaction, the most recent
       |> assert_has_or_open_browser(
-        "[data-id=feed] article  [data-role='liked_by'] img[alt*=':test:']"
+        "[data-id=feed] article [data-role='notification_subject'] img[alt*=':test:']"
       )
-      # Check thumbs up emoji
-      |> assert_has_or_open_browser("[data-id=feed] article [data-role='liked_by']", text: "👍")
-      # Check reaction verb text
-      |> assert_has_or_open_browser("[data-id=feed] article [data-role='liked_by']",
-        text: "reacted to your activity",
-        count: 2
+      |> refute_has("[data-id=feed] article [data-role='notification_subject']", text: "👍")
+      # the others are listed in a modal
+      |> click_button(
+        "[data-id=feed] article [data-role='notification_subject'] button",
+        "1 other"
       )
+      |> assert_has_or_open_browser("[data-role='liker_list'] [data-role='liker']",
+        text: reactor1.profile.name
+      )
+      |> assert_has("[data-role='liker_list'] [data-role='liker']", text: reactor2.profile.name)
     end
   end
 end
