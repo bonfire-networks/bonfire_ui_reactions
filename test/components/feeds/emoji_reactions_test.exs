@@ -2,6 +2,7 @@ defmodule Bonfire.UI.Reactions.Feeds.EmojiReactionsTest do
   # Baseline for re-enabling emoji reactions (https://github.com/bonfire-networks/bonfire-app/issues/1280):
   # each test states what a person reacting, or reacted to, should see
   use Bonfire.UI.Reactions.ConnCase, async: System.get_env("TEST_UI_ASYNC") != "no"
+
   # parked with emoji reactions disabled: none of these ran past a duplicate `unseen_count` badge id on every page (team-docs/plans/emoji-reactions.md)
   @moduletag :todo
 
@@ -48,7 +49,10 @@ defmodule Bonfire.UI.Reactions.Feeds.EmojiReactionsTest do
       Bonfire.Files.EmojiUploader.add_emoji(user, icon_file(), "test custom emoji", shortcode)
 
     user = Utils.current_user(context)
-    %{id: media_id} = Bonfire.Common.Settings.get([:custom_emoji, shortcode], nil, user) |> Map.new()
+
+    %{id: media_id} =
+      Bonfire.Common.Settings.get([:custom_emoji, shortcode], nil, user) |> Map.new()
+
     {user, media_id}
   end
 
