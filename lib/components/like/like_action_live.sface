@@ -118,9 +118,9 @@
       {/case}
       <span
         data-role="like_count"
-        class="text-xs text-muted tabular-nums"
-        :if={e(@like_count, 0) > 0 &&
-          (@showing_within == :thread_embed || show_activity_counts?(@show_counts, @__context__))}
+        class={"text-xs text-muted tabular-nums min-w-[2ch]", invisible: e(@like_count, 0) == 0}
+        aria-hidden={if e(@like_count, 0) == 0, do: "true"}
+        :if={@showing_within == :thread_embed || show_activity_counts?(@show_counts, @__context__)}
       >{e(@like_count, 0)}</span>
     {#match refusal}
       {!-- the tooltip on a wrapper, as a disabled button gets no hover (`pointer-events-none`) --}
@@ -140,9 +140,9 @@
         />
       </span>
       <span
-        class="tabular-nums text-xs text-muted"
-        :if={e(@like_count, 0) > 0 &&
-          (@showing_within == :thread_embed || show_activity_counts?(@show_counts, @__context__))}
+        class={"tabular-nums text-xs text-muted min-w-[2ch]", invisible: e(@like_count, 0) == 0}
+        aria-hidden={if e(@like_count, 0) == 0, do: "true"}
+        :if={@showing_within == :thread_embed || show_activity_counts?(@show_counts, @__context__)}
       >{e(@like_count, 0)}</span>
   {/case}
 

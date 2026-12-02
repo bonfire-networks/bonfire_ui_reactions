@@ -174,8 +174,9 @@
     </Dropdown>
     <span
       data-role="boost_count"
-      class="text-xs text-muted tabular-nums"
-      :if={show_activity_counts?(@show_counts, @__context__) && e(@boost_count, 0) > 0}
+      class={"text-xs text-muted tabular-nums min-w-[2ch]", invisible: e(@boost_count, 0) == 0}
+      aria-hidden={if e(@boost_count, 0) == 0, do: "true"}
+      :if={show_activity_counts?(@show_counts, @__context__)}
     >{e(@boost_count, 0)}</span>
   {#else}
     <.icon_button
