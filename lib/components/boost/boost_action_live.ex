@@ -15,6 +15,12 @@ defmodule Bonfire.UI.Reactions.BoostActionLive do
   prop parent_id, :any, default: nil
   # prop quote_permission, :any, default: nil
 
+  @doc "The extra items other extensions add to this menu for an object type: the components configured under `config :bonfire, :ui, share_menu_items: [{ObjectType, Component}]` (a component, or a list of them, per type). Each is rendered in a menu entry with the `object`, `object_boundary` and `parent_id` assigns."
+  def menu_items(object_type) when is_atom(object_type) and not is_nil(object_type),
+    do: Config.get([:ui, :share_menu_items, object_type]) |> List.wrap()
+
+  def menu_items(_), do: []
+
   def update_many(assigns_sockets),
     do: Bonfire.Social.Boosts.LiveHandler.update_many(assigns_sockets, caller_module: __MODULE__)
 

@@ -156,6 +156,17 @@
             {/if}
         {/case}
       </li>
+      {#for module <- menu_items(@object_type)}
+        <li>
+          <StatelessComponent
+            module={module}
+            object={@object}
+            object_boundary={@object_boundary}
+            parent_id={@parent_id}
+            in_menu="boost_menu"
+          />
+        </li>
+      {/for}
       {#if Bonfire.Me.Accounts.is_admin?(current_user(@__context__)) ||
           Bonfire.Boundaries.can?(current_user(@__context__), :moderate, :instance)}
         <li>
