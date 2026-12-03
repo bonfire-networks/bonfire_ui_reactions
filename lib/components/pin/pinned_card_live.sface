@@ -7,7 +7,9 @@
 >
   <StatefulComponent
     module={maybe_component(Bonfire.UI.Social.ActivityLive, @__context__)}
-    id={Bonfire.UI.Social.ActivityLive.component_id(id(@activity), "pinned", "pinned_")}
+    id={maybe_apply(Bonfire.UI.Social.ActivityLive, :component_id, [id(@activity), "pinned", "pinned_"],
+      fallback_return: "pinned"
+    )}
     activity={@activity}
     class="flex-1 spotlight_activity"
     showing_within={:widget}
