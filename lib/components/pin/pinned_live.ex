@@ -33,7 +33,7 @@ defmodule Bonfire.UI.Reactions.PinnedLive do
        page_title: "Highlights",
        current_user: current_user,
        feed_id: :pins,
-       feed: edges || [],
+       feed: edges,
        loading: false,
        page_info: e(feed, :page_info, [])
      )}
