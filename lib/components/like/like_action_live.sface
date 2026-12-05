@@ -147,7 +147,8 @@
   {/case}
 
   <StatelessComponent
-    :if={current_user_id(@__context__)}
+    :if={current_user_id(@__context__) &&
+      module_enabled?(Bonfire.UI.Reactions.EmojiReactionsLive, @__context__)}
     module={maybe_component(Bonfire.UI.Reactions.EmojiReactionsLive, @__context__)}
     object_id={@object_id}
     myself={@myself}
