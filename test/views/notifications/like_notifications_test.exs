@@ -105,6 +105,10 @@ defmodule Bonfire.Social.Notifications.Likes.Test do
       |> assert_has_or_open_browser(
         "article [data-role='notification_subject'] img[alt*=':test:']"
       )
+      # a custom emoji is not always square: it keeps its ratio in the square icon box
+      |> assert_has(
+        "article [data-role='notification_subject'] img.object-contain[alt*=':test:']"
+      )
       |> assert_has_or_open_browser("article [data-role='notification_subject']",
         text: "reacted to your activity"
       )
