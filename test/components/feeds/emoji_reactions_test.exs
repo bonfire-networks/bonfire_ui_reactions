@@ -3,7 +3,7 @@ defmodule Bonfire.UI.Reactions.Feeds.EmojiReactionsTest do
   # each test states what a person reacting, or reacted to, should see
   use Bonfire.UI.Reactions.ConnCase, async: System.get_env("TEST_UI_ASYNC") != "no"
 
-  # parked with emoji reactions disabled: none of these ran past a duplicate `unseen_count` badge id on every page (team-docs/plans/emoji-reactions.md)
+  # parked with emoji reactions disabled: none of these ran past a duplicate `unseen_count` badge id on every page
   @moduletag :todo
 
   alias Bonfire.Common.Utils
