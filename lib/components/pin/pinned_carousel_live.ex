@@ -112,15 +112,31 @@ defmodule Bonfire.UI.Reactions.PinnedCarouselLive do
       else: []
   end
 
-  defp do_load(:instance, _, user),
-    do: Bonfire.Social.Pins.list_spotlight_activities(current_user: user)
+  defp do_load(:instance, _, user) do
+    Bonfire.Social.Pins.list_spotlight_activities(
+      current_user: user,
+      # a failed load shows an empty spotlight, instead of taking the page down
+      guard: true,
+      fallback: []
+    )
+  end
 
   defp do_load(_scope, nil, _user), do: []
 
-  defp do_load(_scope, scope_object, user),
-    do:
-      Bonfire.Social.Pins.list_pinned_activities(scope_object, current_user: user)
-      |> e(:edges, [])
+  defp do_load(_scope, scope_object, user) do
+    Bonfire.Social.Pins.list_pinned_activities(scope_object, current_user: user)
+    |> e(:edges, [])
+  rescue
+    # a failed load shows no pins, instead of taking the page down (not cached, as it changes with every pin)
+    e ->
+      Bonfire.Common.Errors.debug_exception(
+        "Could not load the pins of the scope, showing none",
+        e,
+        __STACKTRACE__
+      )
+
+      []
+  end
 
   defp can_unpin?(_scope, _scope_object, nil), do: false
 
