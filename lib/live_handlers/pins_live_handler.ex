@@ -75,6 +75,7 @@ defmodule Bonfire.Social.Pins.LiveHandler do
 
       {:error, e} ->
         error(e)
+        {:noreply, assign_error(socket, e)}
 
       other ->
         debug(other)
