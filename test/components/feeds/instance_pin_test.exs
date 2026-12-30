@@ -294,8 +294,8 @@ defmodule Bonfire.UI.Reactions.Feeds.InstancePinTest do
     end)
   end
 
-  # the cached list holds the activities, the facepile is loaded when the card renders
-  test "a spotlight card's facepile shows someone who replied after the list was cached" do
+  # the cached list holds the activities, the last reply is loaded when the card renders
+  test "a spotlight card shows who replied last, also after the list was cached" do
     Process.put([:bonfire, :feed_live_update_many_preload_mode], :inline)
     account = fake_account!()
     admin = fake_admin!(account)
@@ -311,7 +311,6 @@ defmodule Bonfire.UI.Reactions.Feeds.InstancePinTest do
         )
     end
 
-    # a facepile that isn't empty when the list is cached
     first = fake_user!(fake_account!())
     reply.(first)
 
@@ -320,14 +319,14 @@ defmodule Bonfire.UI.Reactions.Feeds.InstancePinTest do
 
     conn(user: admin, account: account)
     |> visit("/dashboard")
-    |> assert_has("[data-role=pinned_card] [data-role=thread_participants] [id*='#{first.id}']")
+    |> assert_has("[data-role=pinned_card] [data-role=last_reply] [id*='#{first.id}']")
 
     later = fake_user!(fake_account!())
     reply.(later)
 
     conn(user: admin, account: account)
     |> visit("/dashboard")
-    |> assert_has("[data-role=pinned_card] [data-role=thread_participants] [id*='#{later.id}']")
+    |> assert_has("[data-role=pinned_card] [data-role=last_reply] [id*='#{later.id}']")
   end
 
   # on a real page, where the carousel learns who is looking from the page's context
