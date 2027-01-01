@@ -14,7 +14,9 @@ defmodule Bonfire.UI.Reactions.PinnedCarouselLive do
     ],
     # the instance spotlight only: a group's or topic's pins stay a carousel
     settings: Bonfire.UI.Common.WidgetLayoutLive,
-    skeleton: :cards
+    skeleton: :cards,
+    description: l("Posts you pin for everyone"),
+    empty_note: l("Shows once you pin a post")
   )
 
   @doc "The spotlight's layout: the viewer's choice, else the instance's default; `\"stacked\"` or `\"carousel\"`."
