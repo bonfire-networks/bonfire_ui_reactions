@@ -4,15 +4,28 @@
       id={deterministic_dom_id(__MODULE__, id(@object_id), "share_menu", @parent_id)}
       position="bottom"
       wrapper_class="z-dropdown"
-      expanded_touch_target
-      trigger_class={
-        "btn btn-ghost btn-circle btn-sm",
-        if(@my_boost, do: "text-success", else: "text-muted hover:text-primary")
-      }
-      label={if @my_boost, do: l("Boosted, open boost menu"), else: l("Boost or quote")}
+      wrapper_opts={["data-role": "share_menu"]}
+      expanded_touch_target={is_nil(@trigger_text)}
+      trigger_class={@trigger_class ||
+        [
+          "btn btn-ghost btn-circle btn-sm",
+          if(@my_boost, do: "text-success", else: "text-muted hover:text-primary"),
+          if(is_nil(@trigger_text), do: "lg:tooltip lg:tooltip-top")
+        ]}
+      trigger_opts={tooltip_opts(@trigger_text)}
+      label={if @my_boost, do: l("Boosted, open share menu"), else: l("Share")}
     >
       <:trigger>
-        <#Icon iconify="ph:rocket-launch-fill" class="size-4.5" />
+        {#if @trigger_text}
+          <#Icon
+            iconify="ph:rocket-launch-fill"
+            class={["size-4.5", if(@my_boost, do: "text-success", else: "text-muted")]}
+          />
+          {@trigger_text}
+          <#Icon iconify="ph:caret-down-bold" class="size-3 text-muted" />
+        {#else}
+          <#Icon iconify="ph:rocket-launch-fill" class="size-4.5" />
+        {/if}
       </:trigger>
 
       <li>
@@ -156,6 +169,29 @@
             {/if}
         {/case}
       </li>
+      {#case share_url(@object, @permalink)}
+        {#match url when is_binary(url)}
+          <li>
+            <Bonfire.UI.Common.CopyLinkLive
+              id={deterministic_dom_id(__MODULE__, id(@object_id), "share_copy_url", @parent_id)}
+              url={url}
+              share
+              class="flex w-full py-2 px-3 gap-2 text-sm text-left transition-interactive focus-ring"
+              icon_class="size-4.5 shrink-0"
+            />
+          </li>
+          <li data-id={"qr_#{@object_id}"}>
+            <Bonfire.UI.Common.QRLinkLive
+              id={deterministic_dom_id(__MODULE__, id(@object_id), "share_qr", @parent_id)}
+              url={url}
+              closed={@closed}
+              icon={Bonfire.UI.Common.ObjectIcon.name(@object, object_type: @object_type, reply?: @is_reply)}
+              class="flex w-full py-2 px-3 gap-2 text-sm text-left transition-interactive focus-ring"
+              icon_class="size-4.5 shrink-0"
+            />
+          </li>
+        {#match _}
+      {/case}
       {#for module <- menu_items(@object_type)}
         <li>
           <StatelessComponent

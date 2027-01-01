@@ -64,13 +64,24 @@ defmodule Bonfire.Social.Boosts.LiveHandler do
     current_count = booster_count(params) || e(socket, :assigns, :boost_count, 0) || 0
     new_count = max(0, current_count + if(boost?, do: 1, else: -1))
 
-    # TODO: send this to ActionsLive if using feed_live_update_many_preload_mode :async_actions
     ComponentID.send_updates(
       Bonfire.UI.Reactions.BoostActionLive,
       uid(object),
       my_boost: boost?,
       boost_count: new_count
     )
+
+    # with `feed_live_update_many_preload_mode` `:async_actions` or `:inline`, an activity's own boost button is part of its actions component, not a component of its own
+    if ComponentID.component_ids(Bonfire.UI.Social.Activity.ActionsLive, uid(object)) != [],
+      do:
+        ComponentID.send_updates(
+          Bonfire.UI.Social.Activity.ActionsLive,
+          uid(object),
+          # marked as preloaded, so that it isn't loaded again
+          my_boost: boost?,
+          boost_count: new_count,
+          preloaded_async_actions: true
+        )
 
     {:noreply,
      socket
