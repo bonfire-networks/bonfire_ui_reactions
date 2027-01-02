@@ -41,12 +41,7 @@ msgstr ""
 msgid "Bookmark"
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:12
-#, elixir-autogen, elixir-format
-msgid "Boost or quote"
-msgstr ""
-
-#: lib/components/boost/boost_action_live.sface:40
+#: lib/components/boost/boost_action_live.sface:53
 #, elixir-autogen, elixir-format
 msgid "Boosted"
 msgstr ""
@@ -56,22 +51,17 @@ msgstr ""
 msgid "Boosted by"
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:12
-#, elixir-autogen, elixir-format
-msgid "Boosted, open boost menu"
-msgstr ""
-
 #: lib/runtime_config.ex:32
 #, elixir-autogen, elixir-format
 msgid "Boosts"
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:181
+#: lib/components/boost/boost_action_live.sface:217
 #, elixir-autogen, elixir-format
 msgid "Broadcast and notify users"
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:62
+#: lib/components/boost/boost_action_live.sface:75
 #, elixir-autogen, elixir-format
 msgid "Cannot Boost"
 msgstr ""
@@ -81,7 +71,7 @@ msgstr ""
 msgid "Cannot bookmark"
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:195
+#: lib/components/boost/boost_action_live.sface:231
 #, elixir-autogen, elixir-format
 msgid "Cannot boost this"
 msgstr ""
@@ -248,7 +238,7 @@ msgstr ""
 msgid "Pinned"
 msgstr ""
 
-#: lib/live_handlers/pins_live_handler.ex:107
+#: lib/live_handlers/pins_live_handler.ex:108
 #, elixir-autogen, elixir-format
 msgid "Pinned!"
 msgstr ""
@@ -258,11 +248,11 @@ msgstr ""
 msgid "Pins will be shown at the top of the thread."
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:93
-#: lib/components/boost/boost_action_live.sface:108
-#: lib/components/boost/boost_action_live.sface:124
-#: lib/components/boost/boost_action_live.sface:136
-#: lib/components/boost/boost_action_live.sface:151
+#: lib/components/boost/boost_action_live.sface:106
+#: lib/components/boost/boost_action_live.sface:121
+#: lib/components/boost/boost_action_live.sface:137
+#: lib/components/boost/boost_action_live.sface:149
+#: lib/components/boost/boost_action_live.sface:164
 #, elixir-autogen, elixir-format
 msgid "Quote"
 msgstr ""
@@ -405,7 +395,7 @@ msgstr ""
 msgid "Unpin to remove this group from your sidebar (you'll stay a member)."
 msgstr ""
 
-#: lib/live_handlers/pins_live_handler.ex:107
+#: lib/live_handlers/pins_live_handler.ex:108
 #, elixir-autogen, elixir-format
 msgid "Unpinned"
 msgstr ""
@@ -426,12 +416,12 @@ msgstr ""
 msgid "You can remove it if you like"
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:201
+#: lib/components/boost/boost_action_live.sface:237
 #, elixir-autogen, elixir-format
 msgid "You can't boost this"
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:56
+#: lib/components/boost/boost_action_live.sface:69
 #, elixir-autogen, elixir-format
 msgid "You can't boost this activity"
 msgstr ""
@@ -441,14 +431,14 @@ msgstr ""
 msgid "You can't like this"
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:88
-#: lib/components/boost/boost_action_live.sface:146
+#: lib/components/boost/boost_action_live.sface:101
+#: lib/components/boost/boost_action_live.sface:159
 #, elixir-autogen, elixir-format
 msgid "You can't quote this activity"
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:95
-#: lib/components/boost/boost_action_live.sface:152
+#: lib/components/boost/boost_action_live.sface:108
+#: lib/components/boost/boost_action_live.sface:165
 #, elixir-autogen, elixir-format
 msgid "You cannot quote this post"
 msgstr ""
@@ -458,7 +448,28 @@ msgstr ""
 msgid "You have already marked this as an answer"
 msgstr ""
 
-#: lib/components/boost/boost_action_live.sface:137
+#: lib/components/boost/boost_action_live.sface:150
 #, elixir-autogen, elixir-format
 msgid "pending approval"
+msgstr ""
+
+#: lib/components/boost/boost_action_live.sface:16
+#, elixir-autogen, elixir-format
+msgid "Boosted, open share menu"
+msgstr ""
+
+#: lib/components/pin/pinned_carousel_live.ex:18
+#, elixir-autogen, elixir-format
+msgid "Posts you pin for everyone"
+msgstr ""
+
+#: lib/components/boost/boost_action_live.ex:38
+#: lib/components/boost/boost_action_live.sface:16
+#, elixir-autogen, elixir-format
+msgid "Share"
+msgstr ""
+
+#: lib/components/pin/pinned_carousel_live.ex:19
+#, elixir-autogen, elixir-format
+msgid "Shows once you pin a post"
 msgstr ""
